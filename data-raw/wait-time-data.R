@@ -1,3 +1,4 @@
+# Run by data-raw/build-data.R, which provides add_labels() and earlier objects.
 library(tidyverse)
 library(glue)
 
@@ -6,7 +7,7 @@ clean_data <- function(x) {
     glue("data-raw/{x}"),
     col_types = cols(
       date = col_date(format = "%m/%d/%Y"),
-      wait_datetime = col_datetime(format = ""),
+      datetime = col_datetime(format = ""),
       SACTMIN = col_double(),
       SPOSTMIN = col_double()
     )
