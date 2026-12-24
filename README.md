@@ -29,7 +29,7 @@ devtools::install_github("LucyMcGowan/touringplans")
 
 You can find a list of all data sets along with variable information on
 [the touringplans package
-website](https://lucymcgowan.github.io/touringplans)
+website](https://lucymcgowan.github.io/touringplans/)
 
 ## Example
 
