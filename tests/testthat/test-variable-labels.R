@@ -27,5 +27,11 @@ test_that("label_table() escapes markdown and Rd syntax in labels", {
 })
 
 test_that("label_table() errors on a column without a label", {
-  expect_error(label_table(data.frame(x = 1)))
+  data <- data.frame(labelled_col = 1, no_label_a = 2, no_label_b = 3)
+  attr(data$labelled_col, "label") <- "Labelled"
+  expect_error(
+    label_table(data),
+    "No label for column(s): no_label_a, no_label_b",
+    fixed = TRUE
+  )
 })
