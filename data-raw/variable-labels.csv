@@ -10,7 +10,7 @@ state,State
 park,Park
 land,Land
 opened_on,Opening date
-duration,Ride duration (minutes)
+duration,Attraction duration (minutes)
 average_wait_per_hundred,Average wait per 100 guests (minutes)
 dataset_name,Dataset name
 wait_hour,Hour of day
@@ -18,7 +18,7 @@ attraction_name,Attraction
 wait_minutes_actual_avg,Average actual wait (minutes)
 wait_minutes_posted_avg,Average posted wait (minutes)
 attraction_wait_per_hundred_average,Average wait per 100 guests (minutes)
-attraction_duration,Ride duration (minutes)
+attraction_duration,Attraction duration (minutes)
 attraction_park,Park
 attraction_land,Land
 park_open,Open time
@@ -59,29 +59,29 @@ hsevent,Hollywood Studios event
 akeventn,Animal Kingdom event code
 akevent,Animal Kingdom event
 holidayj,Jewish holiday
-insession,Schools in session (%)
-insession_enrollment,"Schools in session, weighted by enrollment (%)"
-insession_wdw,"Schools in session, Walt Disney World markets (%)"
-insession_dlr,"Schools in session, Disneyland Resort markets (%)"
-insession_sqrt_wdw,"Schools in session, weighted by distance to Walt Disney World (%)"
-insession_sqrt_dlr,"Schools in session, weighted by distance to Disneyland Resort (%)"
-insession_california,"Schools in session, California (%)"
-insession_dc,"Schools in session, Washington, D.C. (%)"
-insession_central_fl,"Schools in session, Central Florida (%)"
-insession_drive1_fl,"Schools in session, Florida drive market 1 (%)"
-insession_drive2_fl,"Schools in session, Florida drive market 2 (%)"
-insession_drive_ca,"Schools in session, California drive market (%)"
-insession_florida,"Schools in session, Florida (%)"
-insession_mardi_gras,"Schools in session, Mardi Gras states (%)"
-insession_midwest,"Schools in session, Midwest (%)"
-insession_ny_nj,"Schools in session, New York and New Jersey (%)"
-insession_ny_nj_pa,"Schools in session, New York, New Jersey and Pennsylvania (%)"
-insession_new_england,"Schools in session, New England (%)"
-insession_new_jersey,"Schools in session, New Jersey (%)"
-insession_nothwest,"Schools in session, Northwest (%)"
-insession_planes,"Schools in session, Plains states (%)"
-insession_socal,"Schools in session, Southern California (%)"
-insession_southwest,"Schools in session, Southwest (%)"
+insession,Schools in session
+insession_enrollment,"Schools in session, weighted by enrollment"
+insession_wdw,"Schools in session, Walt Disney World markets"
+insession_dlr,"Schools in session, Disneyland Resort markets"
+insession_sqrt_wdw,"Schools in session, weighted by distance to Walt Disney World"
+insession_sqrt_dlr,"Schools in session, weighted by distance to Disneyland Resort"
+insession_california,"Schools in session, California"
+insession_dc,"Schools in session, Washington, D.C."
+insession_central_fl,"Schools in session, Central Florida"
+insession_drive1_fl,"Schools in session, Florida drive market 1"
+insession_drive2_fl,"Schools in session, Florida drive market 2"
+insession_drive_ca,"Schools in session, California drive market"
+insession_florida,"Schools in session, Florida"
+insession_mardi_gras,"Schools in session, Mardi Gras states"
+insession_midwest,"Schools in session, Midwest"
+insession_ny_nj,"Schools in session, New York and New Jersey"
+insession_ny_nj_pa,"Schools in session, New York, New Jersey and Pennsylvania"
+insession_new_england,"Schools in session, New England"
+insession_new_jersey,"Schools in session, New Jersey"
+insession_nothwest,"Schools in session, Northwest"
+insession_planes,"Schools in session, Plains states"
+insession_socal,"Schools in session, Southern California"
+insession_southwest,"Schools in session, Southwest"
 mkemhmorn,Magic Kingdom Extra Magic Morning
 mkemhmyest,"Magic Kingdom Extra Magic Morning, yesterday"
 mkemhmtom,"Magic Kingdom Extra Magic Morning, tomorrow"
