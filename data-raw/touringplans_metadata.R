@@ -1,3 +1,4 @@
+# Run by data-raw/build-data.R, which provides add_labels() and earlier objects.
 library(tidyverse)
 
 touringplans_metadata <- read_csv(
