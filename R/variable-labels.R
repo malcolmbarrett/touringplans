@@ -31,11 +31,13 @@
 #' @section When labels are kept or dropped:
 #' R operations can preserve or drop label attributes.
 #'
-#' * `dplyr::filter()`, `dplyr::select()`, `dplyr::arrange()`,
-#'   `dplyr::rename()` and `dplyr::left_join()` keep the labels of date,
-#'   numeric and character columns.
-#' * `dplyr::summarise()`, comparisons, `factor()`, and `as.numeric()` drop
-#'   labels.
+#' * `dplyr::filter()`, `dplyr::slice()`, `dplyr::arrange()`,
+#'   `dplyr::select()`, `dplyr::rename()`, and `dplyr::left_join()` keep the
+#'   labels of every column except the `hms` time-of-day columns described
+#'   below.
+#' * Summary functions such as `mean()` drop labels, so a column computed in
+#'   `dplyr::summarise()` usually has none; grouping columns keep theirs.
+#'   Comparisons, `factor()`, and `as.numeric()` also drop labels.
 #' * The time-of-day columns, which have class `hms` (`park_open`,
 #'   `park_close`, and the opening, closing, parade, fireworks and show times
 #'   in [parks_metadata_raw]), lose their labels when you subset rows,
@@ -98,7 +100,15 @@ NULL
 # documented labels always match the data. A column without a label is an
 # error.
 label_table <- function(data) {
-  labels <- vapply(data, attr, character(1), which = "label", exact = TRUE)
+  labels <- lapply(data, attr, which = "label", exact = TRUE)
+  unlabelled <- names(data)[vapply(labels, is.null, logical(1))]
+  if (length(unlabelled) > 0) {
+    stop(
+      "No label for column(s): ",
+      paste(unlabelled, collapse = ", "),
+      call. = FALSE
+    )
+  }
   labels <- vapply(labels, escape_label, character(1))
   rows <- paste0("| `", names(data), "` | ", labels, " |")
   paste(c("| Column | Label |", "|:-------|:------|", rows), collapse = "\n")

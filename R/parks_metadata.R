@@ -15,81 +15,81 @@
 #'   \item{holidaypx}{Proximity to Holiday (2-directional) (in days), numeric}
 #'   \item{holidaym}{Holiday Metric (1 to 5 ranking), numeric}
 #'   \item{holidayn}{Name of Holiday, alphanumeric}
-#'   \item{holiday}{Day is a Holiday, Boolean}
+#'   \item{holiday}{Day is a Holiday (1 = yes, 0 = no), numeric}
 #'   \item{wdwticketseason}{WDW 1-day ticket season, alphanumeric}
 #'   \item{wdwracen}{XXX Event Code, alphanumeric}
 #'   \item{wdweventn}{XXX Event Code, alphanumeric}
-#'   \item{wdwevent}{WDW Event, Boolean}
-#'   \item{wdwrace}{WDW Race, Boolean}
+#'   \item{wdwevent}{WDW Event (1 = yes, 0 = no), numeric}
+#'   \item{wdwrace}{WDW Race (1 = yes, 0 = no), numeric}
 #'   \item{wdwseason}{WDW Season, alphanumeric}
 #'   \item{wdwmaxtemp}{Historic WDW high temperature recorded on that day (in degrees Fahrenheit), numeric}
 #'   \item{wdwmintemp}{Historic WDW low temperature recorded on that day (in degrees Fahrenheit), numeric}
 #'   \item{wdwmeantemp}{Historic WDW average temperature recorded on that day (in degrees Fahrenheit), numeric}
 #'   \item{mkeventn}{Magic Kingdom Event Code, alphanumeric}
-#'   \item{mkevent}{Magic Kingdom Event, Boolean}
+#'   \item{mkevent}{Magic Kingdom Event (1 = yes, 0 = no), numeric}
 #'   \item{epeventn}{Epcot Event Code, alphanumeric}
-#'   \item{epevent}{Epcot Event, Boolean}
+#'   \item{epevent}{Epcot Event (1 = yes, 0 = no), numeric}
 #'   \item{hseventn}{Hollywood Studios Event Code, alphanumeric}
-#'   \item{hsevent}{Hollywood Studios Event, Boolean}
+#'   \item{hsevent}{Hollywood Studios Event (1 = yes, 0 = no), numeric}
 #'   \item{akeventn}{Animal Kingdom Event Code, alphanumeric}
-#'   \item{akevent}{Animal Kingdom Event, Boolean}
+#'   \item{akevent}{Animal Kingdom Event (1 = yes, 0 = no), numeric}
 #'   \item{holidayj}{Name of Jewish Holiday, alphanumeric}
-#'   \item{insession}{Percentage of Schools in Session, numeric}
-#'   \item{insession_enrollment}{Percentage of Schools in Session Weighted by Enrollment, numeric}
-#'   \item{insession_wdw}{Percentage of Schools in Session WDW markets only, numeric}
-#'   \item{insession_dlr}{Percentage of Schools in Session DLR markets only, numeric}
-#'   \item{insession_sqrt_wdw}{Percentage of Schools in Session Weighted by Square Root of Distance to WDW, numeric}
-#'   \item{insession_sqrt_dlr}{Percentage of Schools in Session Weighted by Square Root of Distance to DLR, numeric}
-#'   \item{insession_california}{Percentage of Schools in Session California Only, numeric}
-#'   \item{insession_dc}{Percentage of Schools in Session D.C. Only, numeric}
-#'   \item{insession_central_fl}{Percentage of Schools in Session Within Central Florida Only, numeric}
-#'   \item{insession_drive1_fl}{Percentage of Schools in Session Within Driving Distance to Florida Only, numeric}
-#'   \item{insession_drive2_fl}{Percentage of Schools in Session Within Driving Distance to Florida Only, numeric}
-#'   \item{insession_drive_ca}{Percentage of Schools in Session Within Driving Distance to California Only, numeric}
-#'   \item{insession_florida}{Percentage of Schools in Session Florida Only, numeric}
-#'   \item{insession_mardi_gras}{Percentage of Schools in Session Mardi Gras States Only, numeric}
-#'   \item{insession_midwest}{Percentage of Schools in Session Midwest Only, numeric}
-#'   \item{insession_ny_nj}{Percentage of Schools in Session New York and New Jersey Only, numeric}
-#'   \item{insession_ny_nj_pa}{Percentage of Schools in Session New York, New Jersey and Pennsylvania Only, numeric}
-#'   \item{insession_new_england}{Percentage of Schools in Session New England Only, numeric}
-#'   \item{insession_new_jersey}{Percentage of Schools in Session New Jersey Only, numeric}
-#'   \item{insession_nothwest}{Percentage of Schools in Session Northwest Only, numeric}
-#'   \item{insession_planes}{Percentage of Schools in Session Planes Only, numeric}
-#'   \item{insession_socal}{Percentage of Schools in Session Southern California Only, numeric}
-#'   \item{insession_southwest}{Percentage of Schools in Session Southwest Only, numeric}
-#'   \item{mkemhmorn}{Magic Kingdom Extra Magic Hour Morning, Boolean}
-#'   \item{mkemhmyest}{Magic Kingdom Extra Magic Hour Morning Yesterday, Boolean}
-#'   \item{mkemhmtom}{Magic Kingdom Extra Magic Hour Morning Tomorrow, Boolean}
-#'   \item{mkemheve}{Magic Kingdom Extra Magic Hour Evening, Boolean}
+#'   \item{insession}{Percentage of Schools in Session, character (a percentage such as "67%")}
+#'   \item{insession_enrollment}{Percentage of Schools in Session Weighted by Enrollment, character (a percentage such as "67%")}
+#'   \item{insession_wdw}{Percentage of Schools in Session WDW markets only, character (a percentage such as "67%")}
+#'   \item{insession_dlr}{Percentage of Schools in Session DLR markets only, character (a percentage such as "67%")}
+#'   \item{insession_sqrt_wdw}{Percentage of Schools in Session Weighted by Square Root of Distance to WDW, character (a percentage such as "67%")}
+#'   \item{insession_sqrt_dlr}{Percentage of Schools in Session Weighted by Square Root of Distance to DLR, character (a percentage such as "67%")}
+#'   \item{insession_california}{Percentage of Schools in Session California Only, character (a percentage such as "67%")}
+#'   \item{insession_dc}{Percentage of Schools in Session D.C. Only, character (a percentage such as "67%")}
+#'   \item{insession_central_fl}{Percentage of Schools in Session Within Central Florida Only, character (a percentage such as "67%")}
+#'   \item{insession_drive1_fl}{Percentage of Schools in Session Within Driving Distance to Florida Only, character (a percentage such as "67%")}
+#'   \item{insession_drive2_fl}{Percentage of Schools in Session Within Driving Distance to Florida Only, character (a percentage such as "67%")}
+#'   \item{insession_drive_ca}{Percentage of Schools in Session Within Driving Distance to California Only, character (a percentage such as "67%")}
+#'   \item{insession_florida}{Percentage of Schools in Session Florida Only, character (a percentage such as "67%")}
+#'   \item{insession_mardi_gras}{Percentage of Schools in Session Mardi Gras States Only, character (a percentage such as "67%")}
+#'   \item{insession_midwest}{Percentage of Schools in Session Midwest Only, character (a percentage such as "67%")}
+#'   \item{insession_ny_nj}{Percentage of Schools in Session New York and New Jersey Only, character (a percentage such as "67%")}
+#'   \item{insession_ny_nj_pa}{Percentage of Schools in Session New York, New Jersey and Pennsylvania Only, character (a percentage such as "67%")}
+#'   \item{insession_new_england}{Percentage of Schools in Session New England Only, character (a percentage such as "67%")}
+#'   \item{insession_new_jersey}{Percentage of Schools in Session New Jersey Only, character (a percentage such as "67%")}
+#'   \item{insession_nothwest}{Percentage of Schools in Session Northwest Only, character (a percentage such as "67%")}
+#'   \item{insession_planes}{Percentage of Schools in Session Planes Only, character (a percentage such as "67%")}
+#'   \item{insession_socal}{Percentage of Schools in Session Southern California Only, character (a percentage such as "67%")}
+#'   \item{insession_southwest}{Percentage of Schools in Session Southwest Only, character (a percentage such as "67%")}
+#'   \item{mkemhmorn}{Magic Kingdom Extra Magic Hour Morning (1 = yes, 0 = no), numeric}
+#'   \item{mkemhmyest}{Magic Kingdom Extra Magic Hour Morning Yesterday (1 = yes, 0 = no), numeric}
+#'   \item{mkemhmtom}{Magic Kingdom Extra Magic Hour Morning Tomorrow (1 = yes, 0 = no), numeric}
+#'   \item{mkemheve}{Magic Kingdom Extra Magic Hour Evening (1 = yes, 0 = no), numeric}
 #'   \item{mkhoursemh}{Total Opening Hours including EMH for Magic Kingdom, numeric}
 #'   \item{mkhoursemhyest}{Yesterday\'s Total Opening Hours including EMH for Magic Kingdom, numeric}
 #'   \item{mkhoursemhtom}{Tomorrow\'s Total Opening Hours including EMH for Magic Kingdom, numeric}
-#'   \item{mkemheyest}{Magic Kingdom Extra Magic Hour Evening Yesterday, Boolean}
-#'   \item{mkemhetom}{Magic Kingdom Extra Magic Hour Evening Tomorrow, Boolean}
-#'   \item{epemhmorn}{Epcot Extra Magic Hour Morning, Boolean}
-#'   \item{epemhmyest}{Epcot Extra Magic Hour Morning Yesterday, Boolean}
-#'   \item{epemhmtom}{Epcot Extra Magic Hour Morning Tomorrow, Boolean}
-#'   \item{epemheve}{Epcot Extra Magic Hour Evening, Boolean}
-#'   \item{epemheyest}{Epcot Extra Magic Hour Evening Yesterday, Boolean}
-#'   \item{epemhetom}{Epcot Extra Magic Hour Evening Tomorrow, Boolean}
+#'   \item{mkemheyest}{Magic Kingdom Extra Magic Hour Evening Yesterday (1 = yes, 0 = no), numeric}
+#'   \item{mkemhetom}{Magic Kingdom Extra Magic Hour Evening Tomorrow (1 = yes, 0 = no), numeric}
+#'   \item{epemhmorn}{Epcot Extra Magic Hour Morning (1 = yes, 0 = no), numeric}
+#'   \item{epemhmyest}{Epcot Extra Magic Hour Morning Yesterday (1 = yes, 0 = no), numeric}
+#'   \item{epemhmtom}{Epcot Extra Magic Hour Morning Tomorrow (1 = yes, 0 = no), numeric}
+#'   \item{epemheve}{Epcot Extra Magic Hour Evening (1 = yes, 0 = no), numeric}
+#'   \item{epemheyest}{Epcot Extra Magic Hour Evening Yesterday (1 = yes, 0 = no), numeric}
+#'   \item{epemhetom}{Epcot Extra Magic Hour Evening Tomorrow (1 = yes, 0 = no), numeric}
 #'   \item{ephoursemh}{Total Opening Hours including EMH for Epcot, numeric}
 #'   \item{ephoursemhyest}{Yesterday\'s Total Opening Hours including EMH for Epcot, numeric}
 #'   \item{ephoursemhtom}{Tomorrow\'s Total Opening Hours including EMH for Epcot, numeric}
-#'   \item{hsemhmorn}{Hollywood Studios Extra Magic Hour Morning, Boolean}
-#'   \item{hsemhmyest}{Hollywood Studios Extra Magic Hour Morning Yesterday, Boolean}
-#'   \item{hsemhmtom}{Hollywood Studios Extra Magic Hour Morning Tomorrow, Boolean}
-#'   \item{hsemheve}{Hollywood Studios Extra Magic Hour Evening, Boolean}
-#'   \item{hsemheyest}{Hollywood Studios Extra Magic Hour Evening Yesterday, Boolean}
-#'   \item{hsemhetom}{Hollywood Studios Extra Magic Hour Evening Tomorrow, Boolean}
+#'   \item{hsemhmorn}{Hollywood Studios Extra Magic Hour Morning (1 = yes, 0 = no), numeric}
+#'   \item{hsemhmyest}{Hollywood Studios Extra Magic Hour Morning Yesterday (1 = yes, 0 = no), numeric}
+#'   \item{hsemhmtom}{Hollywood Studios Extra Magic Hour Morning Tomorrow (1 = yes, 0 = no), numeric}
+#'   \item{hsemheve}{Hollywood Studios Extra Magic Hour Evening (1 = yes, 0 = no), numeric}
+#'   \item{hsemheyest}{Hollywood Studios Extra Magic Hour Evening Yesterday (1 = yes, 0 = no), numeric}
+#'   \item{hsemhetom}{Hollywood Studios Extra Magic Hour Evening Tomorrow (1 = yes, 0 = no), numeric}
 #'   \item{hshoursemh}{Total Opening Hours including EMH for Hollywood Studios, numeric}
 #'   \item{hshoursemhyest}{Yesterday\'s Total Opening Hours including EMH for Hollywood Studios, numeric}
 #'   \item{hshoursemhtom}{Tomorrow\'s Total Opening Hours including EMH for Hollywood Studios, numeric}
-#'   \item{akemhmorn}{Animal Kingdom Extra Animal Hour Morning, Boolean}
-#'   \item{akemhmyest}{Animal Kingdom Extra Animal Hour Morning Yesterday, Boolean}
-#'   \item{akemhmtom}{Animal Kingdom Extra Animal Hour Morning Tomorrow, Boolean}
-#'   \item{akemheve}{Animal Kingdom Extra Animal Hour Evening, Boolean}
-#'   \item{akemheyest}{Animal Kingdom Extra Animal Hour Evening Yesterday, Boolean}
-#'   \item{akemhetom}{Animal Kingdom Extra Animal Hour Evening Tomorrow, Boolean}
+#'   \item{akemhmorn}{Animal Kingdom Extra Animal Hour Morning (1 = yes, 0 = no), numeric}
+#'   \item{akemhmyest}{Animal Kingdom Extra Animal Hour Morning Yesterday (1 = yes, 0 = no), numeric}
+#'   \item{akemhmtom}{Animal Kingdom Extra Animal Hour Morning Tomorrow (1 = yes, 0 = no), numeric}
+#'   \item{akemheve}{Animal Kingdom Extra Animal Hour Evening (1 = yes, 0 = no), numeric}
+#'   \item{akemheyest}{Animal Kingdom Extra Animal Hour Evening Yesterday (1 = yes, 0 = no), numeric}
+#'   \item{akemhetom}{Animal Kingdom Extra Animal Hour Evening Tomorrow (1 = yes, 0 = no), numeric}
 #'   \item{akhoursemh}{Total Opening Hours including EMH for Animal Kingdom, numeric}
 #'   \item{akhoursemhyest}{Yesterday\'s Total Opening Hours including EMH for Animal Kingdom, numeric}
 #'   \item{akhoursemhtom}{Tomorrow\'s Total Opening Hours including EMH for Animal Kingdom, numeric}
@@ -165,8 +165,8 @@
 #'   \item{epfiret2}{2nd Epcot Fireworks time, HH:MM}
 #'   \item{epfiren}{Evening Fireworks Name at Epcot, alphanumeric}
 #'   \item{hsprdday}{Number of Daytime Parades at Hollywood Studios, numeric}
-#'   \item{hsprddt1}{1st Parade Time at Hollywood Studios, HH:MM}
-#'   \item{hsprddn}{Hollywood Studios Day Time Parade Name, alphanumeric}
+#'   \item{hsprddt1}{1st Parade Time at Hollywood Studios (all values missing), logical}
+#'   \item{hsprddn}{Hollywood Studios Day Time Parade Name (all values missing), logical}
 #'   \item{hsfirewk}{Number of Fireworks Shows at Hollywood Studios, numeric}
 #'   \item{hsfiret1}{1st Hollywood Studios Fireworks time, HH:MM}
 #'   \item{hsfiret2}{2nd Hollywood Studios Fireworks time, HH:MM}
@@ -177,10 +177,10 @@
 #'   \item{hsshwnn}{Night Time Show Name at Hollywood Studios, alphanumeric}
 #'   \item{hsfirewks}{Number of Fireworks Shows at Hollywood Studios, numeric}
 #'   \item{akprdday}{Number of Daytime Parades at Animal Kingdom, numeric}
-#'   \item{akprddt1}{1st Parade Time at Animal Kingdom, HH:MM}
-#'   \item{akprddt2}{2nd Parade Time at Animal Kingdom, HH:MM}
-#'   \item{akprddn}{Animal Kingdom Day Time Parade Name, alphanumeric}
-#'   \item{akfiren}{Fireworks Name at Animal Kingdom, alphanumeric}
+#'   \item{akprddt1}{1st Parade Time at Animal Kingdom (all values missing), logical}
+#'   \item{akprddt2}{2nd Parade Time at Animal Kingdom (all values missing), logical}
+#'   \item{akprddn}{Animal Kingdom Day Time Parade Name (all values missing), logical}
+#'   \item{akfiren}{Fireworks Name at Animal Kingdom (all values missing), logical}
 #'   \item{akshwngt}{Number of Night Time Shows at Animal Kingdom, numeric}
 #'   \item{akshwnt1}{1st Animal Kingdom Night Time Show time, HH:MM}
 #'   \item{akshwnt2}{2nd Animal Kingdom Night Time Show time, HH:MM}

@@ -9,7 +9,7 @@ Description: The touringplans data team has collected Walt Disney World
     attractions as well as park-specific metadata. This package provides
     access to these datasets.
 License: MIT + file LICENSE
-URL: https://lucymcgowan.github.io/touringplans
+URL: https://lucymcgowan.github.io/touringplans/
 Depends: 
     R (>= 2.10)
 Suggests: 

@@ -39,11 +39,13 @@ labels from a data frame, use
 
 R operations can preserve or drop label attributes.
 \itemize{
-\item \code{dplyr::filter()}, \code{dplyr::select()}, \code{dplyr::arrange()},
-\code{dplyr::rename()} and \code{dplyr::left_join()} keep the labels of date,
-numeric and character columns.
-\item \code{dplyr::summarise()}, comparisons, \code{factor()}, and \code{as.numeric()} drop
-labels.
+\item \code{dplyr::filter()}, \code{dplyr::slice()}, \code{dplyr::arrange()},
+\code{dplyr::select()}, \code{dplyr::rename()}, and \code{dplyr::left_join()} keep the
+labels of every column except the \code{hms} time-of-day columns described
+below.
+\item Summary functions such as \code{mean()} drop labels, so a column computed in
+\code{dplyr::summarise()} usually has none; grouping columns keep theirs.
+Comparisons, \code{factor()}, and \code{as.numeric()} also drop labels.
 \item The time-of-day columns, which have class \code{hms} (\code{park_open},
 \code{park_close}, and the opening, closing, parade, fireworks and show times
 in \link{parks_metadata_raw}), lose their labels when you subset rows,
