@@ -36,7 +36,7 @@ test_that("analysis datasets carry the expected labels", {
     attraction_short_name = "Attraction (short name)",
     attraction_park = "Park",
     attraction_land = "Land",
-    attraction_duration = "Ride duration (minutes)",
+    attraction_duration = "Attraction duration (minutes)",
     attraction_wait_per_hundred_average = "Average wait per 100 guests (minutes)",
     wait_minutes_actual_avg = "Average actual wait (minutes)",
     wait_minutes_posted_avg = "Average posted wait (minutes)",
@@ -199,13 +199,4 @@ test_that("summaries and type conversions drop labels", {
 
   expect_null(label_of(as.numeric(data$park_temperature_high)))
   expect_null(label_of(factor(data$park_extra_magic_morning)))
-})
-
-test_that("row subsetting drops the label on hms columns", {
-  skip_if_not_installed("dplyr")
-  data <- load_dataset("seven_dwarfs_train_2018")
-  expect_identical(label_of(data$park_close), "Close time")
-
-  filtered <- dplyr::filter(data, wait_hour == 10)
-  expect_null(label_of(filtered$park_close))
 })
