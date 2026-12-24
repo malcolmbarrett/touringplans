@@ -15,8 +15,9 @@
 #'   \item{average_wait_per_hundred}{Hypothetical wait time for every 100 people in the standby queue, numeric}
 #'   }
 #' @section Variable labels:
-#' Each column carries a `label` attribute, which ggplot2 and gt use as
-#' default titles. See [variable_labels] for how to use or remove them.
+#' Each column has a `label` attribute. ggplot2 uses these labels as default
+#' axis and legend titles, and gt uses them as default column labels. See
+#' [variable_labels] for instructions on using or removing labels.
 #'
 #' `r label_table(attractions)`
 #'

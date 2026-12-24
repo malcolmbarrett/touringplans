@@ -16,8 +16,8 @@ A data frame with 5,622 rows and 14 variables:
 \item{attraction_land}{Section of the park an attraction is located}
 \item{park_open}{Opening time for park where attraction is located, HH:MM}
 \item{park_close}{Closing time for park where attraction is located, HH:MM}
-\item{park_extra_magic_morning}{Extra magic hour morning, Boolean}
-\item{park_extra_magic_evening}{Extra magic hour evening, Boolean}
+\item{park_extra_magic_morning}{Extra magic hour morning (1 = yes, 0 = no), numeric}
+\item{park_extra_magic_evening}{Extra magic hour evening (1 = yes, 0 = no), numeric}
 \item{park_ticket_season}{Walt Disney World Single Day Price Type, alphanumeric}
 \item{park_temperature_average}{Historical Average Temperature, numeric}
 \item{park_temperature_high}{Historical High Temperature, numeric}
@@ -36,8 +36,9 @@ Seven Dwarfs Mine Train in 2018
 }
 \section{Variable labels}{
 
-Each column carries a \code{label} attribute, which ggplot2 and gt use as
-default titles. See \link{variable_labels} for how to use or remove them.\tabular{ll}{
+Each column has a \code{label} attribute. ggplot2 uses these labels as default
+axis and legend titles, and gt uses them as default column labels. See
+\link{variable_labels} for instructions on using or removing labels.\tabular{ll}{
    Column \tab Label \cr
    \code{park_date} \tab Date \cr
    \code{wait_hour} \tab Hour of day \cr

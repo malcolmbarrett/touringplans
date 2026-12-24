@@ -14,15 +14,16 @@
 #'   \item{attraction_land}{Section of the park an attraction is located}
 #'   \item{park_open}{Opening time for park where attraction is located, HH:MM}
 #'   \item{park_close}{Closing time for park where attraction is located, HH:MM}
-#'   \item{park_extra_magic_morning}{Extra magic hour morning, Boolean}
-#'   \item{park_extra_magic_evening}{Extra magic hour evening, Boolean}
+#'   \item{park_extra_magic_morning}{Extra magic hour morning (1 = yes, 0 = no), numeric}
+#'   \item{park_extra_magic_evening}{Extra magic hour evening (1 = yes, 0 = no), numeric}
 #'   \item{park_ticket_season}{Walt Disney World Single Day Price Type, alphanumeric}
 #'   \item{park_temperature_average}{Historical Average Temperature, numeric}
 #'   \item{park_temperature_high}{Historical High Temperature, numeric}
 #' }
 #' @section Variable labels:
-#' Each column carries a `label` attribute, which ggplot2 and gt use as
-#' default titles. See [variable_labels] for how to use or remove them.
+#' Each column has a `label` attribute. ggplot2 uses these labels as default
+#' axis and legend titles, and gt uses them as default column labels. See
+#' [variable_labels] for instructions on using or removing labels.
 #'
 #' `r label_table(seven_dwarfs_train_2018)`
 #'

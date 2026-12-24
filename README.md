@@ -133,12 +133,11 @@ ggplot(agg_2018, aes(x = average_diff, y = park_ticket_season, fill = park_ticke
 
 ## Variable labels
 
-Every column of every dataset carries a short `label` attribute. ggplot2
-(\>= 4.0.0) uses it as the default axis and legend title, and gt (\>=
-0.9.0) uses it as the default column label, so plots and tables get
-readable titles without extra code. Titles set with `labs()` or
-`gt::cols_label()` take precedence. See `?variable_labels` for details,
-including when labels are dropped and how to remove them.
+Each column has a short, descriptive `label` attribute. ggplot2 (\>=
+4.0.0) uses these labels as default axis and legend titles, and gt (\>=
+0.9.0) uses them as default column labels. You can override the defaults
+with `labs()` or `gt::cols_label()`. See `?variable_labels` for details
+on when labels are dropped and how to remove them.
 
 ``` r
 library(ggplot2)

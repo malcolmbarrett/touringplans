@@ -63,8 +63,8 @@ insession,Schools in session
 insession_enrollment,"Schools in session, weighted by enrollment"
 insession_wdw,"Schools in session, Walt Disney World markets"
 insession_dlr,"Schools in session, Disneyland Resort markets"
-insession_sqrt_wdw,"Schools in session, weighted by distance to Walt Disney World"
-insession_sqrt_dlr,"Schools in session, weighted by distance to Disneyland Resort"
+insession_sqrt_wdw,"Schools in session, weighted by square root of distance to Walt Disney World"
+insession_sqrt_dlr,"Schools in session, weighted by square root of distance to Disneyland Resort"
 insession_california,"Schools in session, California"
 insession_dc,"Schools in session, Washington, D.C."
 insession_central_fl,"Schools in session, Central Florida"
@@ -83,130 +83,130 @@ insession_planes,"Schools in session, Plains states"
 insession_socal,"Schools in session, Southern California"
 insession_southwest,"Schools in session, Southwest"
 mkemhmorn,Magic Kingdom Extra Magic Morning
-mkemhmyest,"Magic Kingdom Extra Magic Morning, yesterday"
-mkemhmtom,"Magic Kingdom Extra Magic Morning, tomorrow"
+mkemhmyest,Magic Kingdom Extra Magic Morning (previous day)
+mkemhmtom,Magic Kingdom Extra Magic Morning (next day)
 mkemheve,Magic Kingdom Extra Magic Evening
-mkemheyest,"Magic Kingdom Extra Magic Evening, yesterday"
-mkemhetom,"Magic Kingdom Extra Magic Evening, tomorrow"
+mkemheyest,Magic Kingdom Extra Magic Evening (previous day)
+mkemhetom,Magic Kingdom Extra Magic Evening (next day)
 mkhoursemh,Magic Kingdom hours open including Extra Magic Hours
-mkhoursemhyest,"Magic Kingdom hours open including Extra Magic Hours, yesterday"
-mkhoursemhtom,"Magic Kingdom hours open including Extra Magic Hours, tomorrow"
+mkhoursemhyest,Magic Kingdom hours open including Extra Magic Hours (previous day)
+mkhoursemhtom,Magic Kingdom hours open including Extra Magic Hours (next day)
 epemhmorn,Epcot Extra Magic Morning
-epemhmyest,"Epcot Extra Magic Morning, yesterday"
-epemhmtom,"Epcot Extra Magic Morning, tomorrow"
+epemhmyest,Epcot Extra Magic Morning (previous day)
+epemhmtom,Epcot Extra Magic Morning (next day)
 epemheve,Epcot Extra Magic Evening
-epemheyest,"Epcot Extra Magic Evening, yesterday"
-epemhetom,"Epcot Extra Magic Evening, tomorrow"
+epemheyest,Epcot Extra Magic Evening (previous day)
+epemhetom,Epcot Extra Magic Evening (next day)
 ephoursemh,Epcot hours open including Extra Magic Hours
-ephoursemhyest,"Epcot hours open including Extra Magic Hours, yesterday"
-ephoursemhtom,"Epcot hours open including Extra Magic Hours, tomorrow"
+ephoursemhyest,Epcot hours open including Extra Magic Hours (previous day)
+ephoursemhtom,Epcot hours open including Extra Magic Hours (next day)
 hsemhmorn,Hollywood Studios Extra Magic Morning
-hsemhmyest,"Hollywood Studios Extra Magic Morning, yesterday"
-hsemhmtom,"Hollywood Studios Extra Magic Morning, tomorrow"
+hsemhmyest,Hollywood Studios Extra Magic Morning (previous day)
+hsemhmtom,Hollywood Studios Extra Magic Morning (next day)
 hsemheve,Hollywood Studios Extra Magic Evening
-hsemheyest,"Hollywood Studios Extra Magic Evening, yesterday"
-hsemhetom,"Hollywood Studios Extra Magic Evening, tomorrow"
+hsemheyest,Hollywood Studios Extra Magic Evening (previous day)
+hsemhetom,Hollywood Studios Extra Magic Evening (next day)
 hshoursemh,Hollywood Studios hours open including Extra Magic Hours
-hshoursemhyest,"Hollywood Studios hours open including Extra Magic Hours, yesterday"
-hshoursemhtom,"Hollywood Studios hours open including Extra Magic Hours, tomorrow"
+hshoursemhyest,Hollywood Studios hours open including Extra Magic Hours (previous day)
+hshoursemhtom,Hollywood Studios hours open including Extra Magic Hours (next day)
 akemhmorn,Animal Kingdom Extra Magic Morning
-akemhmyest,"Animal Kingdom Extra Magic Morning, yesterday"
-akemhmtom,"Animal Kingdom Extra Magic Morning, tomorrow"
+akemhmyest,Animal Kingdom Extra Magic Morning (previous day)
+akemhmtom,Animal Kingdom Extra Magic Morning (next day)
 akemheve,Animal Kingdom Extra Magic Evening
-akemheyest,"Animal Kingdom Extra Magic Evening, yesterday"
-akemhetom,"Animal Kingdom Extra Magic Evening, tomorrow"
+akemheyest,Animal Kingdom Extra Magic Evening (previous day)
+akemhetom,Animal Kingdom Extra Magic Evening (next day)
 akhoursemh,Animal Kingdom hours open including Extra Magic Hours
-akhoursemhyest,"Animal Kingdom hours open including Extra Magic Hours, yesterday"
-akhoursemhtom,"Animal Kingdom hours open including Extra Magic Hours, tomorrow"
+akhoursemhyest,Animal Kingdom hours open including Extra Magic Hours (previous day)
+akhoursemhtom,Animal Kingdom hours open including Extra Magic Hours (next day)
 mkopen,Magic Kingdom open time
 mkclose,Magic Kingdom close time
 mkhours,Magic Kingdom hours open
 mkemhopen,Magic Kingdom Extra Magic Hours open time
 mkemhclose,Magic Kingdom Extra Magic Hours close time
-mkopenyest,"Magic Kingdom open time, yesterday"
-mkcloseyest,"Magic Kingdom close time, yesterday"
-mkhoursyest,"Magic Kingdom hours open, yesterday"
-mkopentom,"Magic Kingdom open time, tomorrow"
-mkclosetom,"Magic Kingdom close time, tomorrow"
-mkhourstom,"Magic Kingdom hours open, tomorrow"
+mkopenyest,Magic Kingdom open time (previous day)
+mkcloseyest,Magic Kingdom close time (previous day)
+mkhoursyest,Magic Kingdom hours open (previous day)
+mkopentom,Magic Kingdom open time (next day)
+mkclosetom,Magic Kingdom close time (next day)
+mkhourstom,Magic Kingdom hours open (next day)
 epopen,Epcot open time
 epclose,Epcot close time
 ephours,Epcot hours open
 epemhopen,Epcot Extra Magic Hours open time
 epemhclose,Epcot Extra Magic Hours close time
-epopenyest,"Epcot open time, yesterday"
-epcloseyest,"Epcot close time, yesterday"
-ephoursyest,"Epcot hours open, yesterday"
-epopentom,"Epcot open time, tomorrow"
-epclosetom,"Epcot close time, tomorrow"
-ephourstom,"Epcot hours open, tomorrow"
+epopenyest,Epcot open time (previous day)
+epcloseyest,Epcot close time (previous day)
+ephoursyest,Epcot hours open (previous day)
+epopentom,Epcot open time (next day)
+epclosetom,Epcot close time (next day)
+ephourstom,Epcot hours open (next day)
 hsopen,Hollywood Studios open time
 hsclose,Hollywood Studios close time
 hshours,Hollywood Studios hours open
 hsemhopen,Hollywood Studios Extra Magic Hours open time
 hsemhclose,Hollywood Studios Extra Magic Hours close time
-hsopenyest,"Hollywood Studios open time, yesterday"
-hscloseyest,"Hollywood Studios close time, yesterday"
-hshoursyest,"Hollywood Studios hours open, yesterday"
-hsopentom,"Hollywood Studios open time, tomorrow"
-hsclosetom,"Hollywood Studios close time, tomorrow"
-hshourstom,"Hollywood Studios hours open, tomorrow"
+hsopenyest,Hollywood Studios open time (previous day)
+hscloseyest,Hollywood Studios close time (previous day)
+hshoursyest,Hollywood Studios hours open (previous day)
+hsopentom,Hollywood Studios open time (next day)
+hsclosetom,Hollywood Studios close time (next day)
+hshourstom,Hollywood Studios hours open (next day)
 akopen,Animal Kingdom open time
 akclose,Animal Kingdom close time
 akhours,Animal Kingdom hours open
 akemhopen,Animal Kingdom Extra Magic Hours open time
 akemhclose,Animal Kingdom Extra Magic Hours close time
-akopenyest,"Animal Kingdom open time, yesterday"
-akcloseyest,"Animal Kingdom close time, yesterday"
-akhoursyest,"Animal Kingdom hours open, yesterday"
-akopentom,"Animal Kingdom open time, tomorrow"
-akclosetom,"Animal Kingdom close time, tomorrow"
-akhourstom,"Animal Kingdom hours open, tomorrow"
+akopenyest,Animal Kingdom open time (previous day)
+akcloseyest,Animal Kingdom close time (previous day)
+akhoursyest,Animal Kingdom hours open (previous day)
+akopentom,Animal Kingdom open time (next day)
+akclosetom,Animal Kingdom close time (next day)
+akhourstom,Animal Kingdom hours open (next day)
 weather_wdwhigh,Normal high temperature (F)
 weather_wdwlow,Normal low temperature (F)
 weather_wdwprecip,Normal precipitation (in)
-capacitylost_mk,Magic Kingdom capacity lost
-capacitylost_ep,Epcot capacity lost
-capacitylost_hs,Hollywood Studios capacity lost
-capacitylost_ak,Animal Kingdom capacity lost
-capacitylostwgt_mk,"Magic Kingdom capacity lost, weighted by popularity"
-capacitylostwgt_ep,"Epcot capacity lost, weighted by popularity"
-capacitylostwgt_hs,"Hollywood Studios capacity lost, weighted by popularity"
-capacitylostwgt_ak,"Animal Kingdom capacity lost, weighted by popularity"
-mkprdday,Number of Magic Kingdom daytime parades
+capacitylost_mk,Magic Kingdom hourly capacity lost
+capacitylost_ep,Epcot hourly capacity lost
+capacitylost_hs,Hollywood Studios hourly capacity lost
+capacitylost_ak,Animal Kingdom hourly capacity lost
+capacitylostwgt_mk,"Magic Kingdom hourly capacity lost, weighted by popularity"
+capacitylostwgt_ep,"Epcot hourly capacity lost, weighted by popularity"
+capacitylostwgt_hs,"Hollywood Studios hourly capacity lost, weighted by popularity"
+capacitylostwgt_ak,"Animal Kingdom hourly capacity lost, weighted by popularity"
+mkprdday,Magic Kingdom daytime parades
 mkprddt1,Magic Kingdom first daytime parade time
 mkprddt2,Magic Kingdom second daytime parade time
 mkprddn,Magic Kingdom daytime parade name
-mkprdngt,Number of Magic Kingdom nighttime parades
+mkprdngt,Magic Kingdom nighttime parades
 mkprdnt1,Magic Kingdom first nighttime parade time
 mkprdnt2,Magic Kingdom second nighttime parade time
 mkprdnn,Magic Kingdom nighttime parade name
-mkfirewk,Number of Magic Kingdom fireworks shows
+mkfirewk,Magic Kingdom fireworks shows
 mkfiret1,Magic Kingdom first fireworks time
 mkfiret2,Magic Kingdom second fireworks time
 mkfiren,Magic Kingdom fireworks name
-epfirewk,Number of Epcot fireworks shows
+epfirewk,Epcot fireworks shows
 epfiret1,Epcot first fireworks time
 epfiret2,Epcot second fireworks time
 epfiren,Epcot fireworks name
-hsprdday,Number of Hollywood Studios daytime parades
+hsprdday,Hollywood Studios daytime parades
 hsprddt1,Hollywood Studios first daytime parade time
 hsprddn,Hollywood Studios daytime parade name
-hsfirewk,Number of Hollywood Studios fireworks shows
+hsfirewk,Hollywood Studios fireworks shows
 hsfiret1,Hollywood Studios first fireworks time
 hsfiret2,Hollywood Studios second fireworks time
 hsfiren,Hollywood Studios fireworks name
-hsshwngt,Number of Hollywood Studios nighttime shows
+hsshwngt,Hollywood Studios nighttime shows
 hsshwnt1,Hollywood Studios first nighttime show time
 hsshwnt2,Hollywood Studios second nighttime show time
 hsshwnn,Hollywood Studios nighttime show name
-hsfirewks,Number of Hollywood Studios fireworks shows (alternate)
-akprdday,Number of Animal Kingdom daytime parades
+hsfirewks,Hollywood Studios fireworks shows (alternate)
+akprdday,Animal Kingdom daytime parades
 akprddt1,Animal Kingdom first daytime parade time
 akprddt2,Animal Kingdom second daytime parade time
 akprddn,Animal Kingdom daytime parade name
 akfiren,Animal Kingdom fireworks name
-akshwngt,Number of Animal Kingdom nighttime shows
+akshwngt,Animal Kingdom nighttime shows
 akshwnt1,Animal Kingdom first nighttime show time
 akshwnt2,Animal Kingdom second nighttime show time
 akshwnn,Animal Kingdom nighttime show name

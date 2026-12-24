@@ -139,7 +139,7 @@
 #'   \item{akhourstom}{Tomorrow\'s Total Opening Hours for Animal Kingdom, numeric}
 #'   \item{weather_wdwhigh}{Normal (long-run average) WDW high temperature for that date (in degrees Fahrenheit), numeric}
 #'   \item{weather_wdwlow}{Normal (long-run average) WDW low temperature for that date (in degrees Fahrenheit), numeric}
-#'   \item{weather_wdwprecip}{Historical Precipitation, numeric}
+#'   \item{weather_wdwprecip}{Normal (long-run average) WDW daily precipitation for that date (in inches), numeric}
 #'   \item{capacitylost_mk}{Total hourly capacity lost on that park day (due to attraction closures), numeric}
 #'   \item{capacitylost_ep}{Total hourly capacity lost on that park day, numeric}
 #'   \item{capacitylost_hs}{Total hourly capacity lost on that park day, numeric}
@@ -187,8 +187,9 @@
 #'   \item{akshwnn}{Night Time Show Name at Animal Kingdom, alphanumeric}
 #'}
 #' @section Variable labels:
-#' Each column carries a `label` attribute, which ggplot2 and gt use as
-#' default titles. See [variable_labels] for how to use or remove them.
+#' Each column has a `label` attribute. ggplot2 uses these labels as default
+#' axis and legend titles, and gt uses them as default column labels. See
+#' [variable_labels] for instructions on using or removing labels.
 #'
 #' `r label_table(parks_metadata_raw)`
 #'

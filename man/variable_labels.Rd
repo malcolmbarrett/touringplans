@@ -4,55 +4,55 @@
 \alias{variable_labels}
 \title{Variable labels}
 \description{
-Every column of every dataset in touringplans carries a short,
-human-readable label, stored as a plain \code{label} attribute on the column.
-For example, the label of \code{touringplans_2018$park_close} is \code{"Close time"}.
-The labels add no class, so the columns behave as they would without them.
-The help page of each dataset lists its labels in a "Variable labels"
-section.
+Each column in touringplans has a short, human-readable label stored in
+its \code{label} attribute. For example, the label of
+\code{touringplans_2018$park_close} is \code{"Close time"}. Labels add no class, so
+each column keeps its type and class. Each dataset's help page lists its
+labels under "Variable labels".
 }
 \section{Packages that use the labels}{
 
 ggplot2 (>= 4.0.0) uses a column's label as the default axis or legend
 title when an aesthetic is mapped to the column by name, as in
 \code{aes(x = park_temperature_high)} or \code{aes(x = .data$park_temperature_high)}.
-An expression such as \code{aes(x = factor(park_extra_magic_morning))} is
-titled with the expression instead. gt (>= 0.9.0) uses the labels as the
-default column labels in \code{gt::gt()}, and gtsummary uses them as row labels.
+For expressions such as \code{aes(x = factor(park_extra_magic_morning))},
+ggplot2 uses the expression itself as the title. gt (>= 0.9.0) uses the
+labels as the default column labels in \code{gt::gt()}, and gtsummary uses them
+as row labels.
 }
 
-\section{Reading, overriding and removing labels}{
+\section{Reading, overriding, and removing labels}{
 
-Read a label with \code{attr(x, "label")}, or every label of a dataset with
-\code{vapply(data, attr, character(1), which = "label")}.
-\code{labelled::var_label()} reads them too, if that package is installed.
+Use \code{attr(x, "label")} to read one label or
+\code{vapply(data, attr, character(1), which = "label")} to read all labels in a
+dataset. If labelled is installed, \code{labelled::var_label()} also reads them.
 
 Titles set explicitly take precedence over the labels: use
 \code{ggplot2::labs()} in a plot and \code{gt::cols_label()} in a table.
 
-Remove a label with \code{attr(x, "label") <- NULL}. To remove the labels of
-every column of a data frame, use
+Remove a label with \code{attr(x, "label") <- NULL}. To remove all column
+labels from a data frame, use
 \code{data[] <- lapply(data, function(x) { attr(x, "label") <- NULL; x })}.
 }
 
 \section{When labels are kept or dropped}{
 
-Labels are attributes, so they follow R's usual rules for attributes:
+R operations can preserve or drop label attributes.
 \itemize{
 \item \code{dplyr::filter()}, \code{dplyr::select()}, \code{dplyr::arrange()},
 \code{dplyr::rename()} and \code{dplyr::left_join()} keep the labels of date,
 numeric and character columns.
-\item Summaries (the results of \code{dplyr::summarise()}), comparisons, \code{factor()}
-and \code{as.numeric()} drop them.
+\item \code{dplyr::summarise()}, comparisons, \code{factor()}, and \code{as.numeric()} drop
+labels.
 \item The time-of-day columns, which have class \code{hms} (\code{park_open},
 \code{park_close}, and the opening, closing, parade, fireworks and show times
-in \link{parks_metadata_raw}), lose their labels on any row subset, including
-\code{dplyr::filter()}, \code{dplyr::slice()} and joins.
+in \link{parks_metadata_raw}), lose their labels when you subset rows,
+including when you use \code{dplyr::filter()}, \code{dplyr::slice()}, or joins.
 \item Arithmetic and \code{dplyr::lag()} keep the label, so a derived column can
 carry a label that no longer describes it. For example,
 \code{park_temperature_high / 150} still carries the label
-"Historic high temperature (F)". Relabel or remove the label of a derived
-column before you plot or tabulate it.
+"Historic high temperature (F)". Update or remove a derived column's
+label before plotting or tabulating it.
 }
 }
 
@@ -85,7 +85,7 @@ if (
     ggplot2::geom_point(na.rm = TRUE)
   print(p)
 
-  # An explicit title wins
+  # An explicit title overrides the default
   p <- p + ggplot2::labs(x = "High temperature (F)")
   ggplot2::get_labs(p)$x
 }

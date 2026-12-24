@@ -10,8 +10,9 @@
 #'   \item{wait_minutes_posted}{Standby Posted Wait Time (in minutes),	numeric}
 #'   }
 #' @section Variable labels:
-#' Each column carries a `label` attribute, which ggplot2 and gt use as
-#' default titles. See [variable_labels] for how to use or remove them.
+#' Each column has a `label` attribute. ggplot2 uses these labels as default
+#' axis and legend titles, and gt uses them as default column labels. See
+#' [variable_labels] for instructions on using or removing labels.
 #'
 #' `r label_table(rock_n_rollercoaster)`
 #'

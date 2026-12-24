@@ -1,50 +1,50 @@
 #' Variable labels
 #'
 #' @description
-#' Every column of every dataset in touringplans carries a short,
-#' human-readable label, stored as a plain `label` attribute on the column.
-#' For example, the label of `touringplans_2018$park_close` is `"Close time"`.
-#' The labels add no class, so the columns behave as they would without them.
-#' The help page of each dataset lists its labels in a "Variable labels"
-#' section.
+#' Each column in touringplans has a short, human-readable label stored in
+#' its `label` attribute. For example, the label of
+#' `touringplans_2018$park_close` is `"Close time"`. Labels add no class, so
+#' each column keeps its type and class. Each dataset's help page lists its
+#' labels under "Variable labels".
 #'
 #' @section Packages that use the labels:
 #' ggplot2 (>= 4.0.0) uses a column's label as the default axis or legend
 #' title when an aesthetic is mapped to the column by name, as in
 #' `aes(x = park_temperature_high)` or `aes(x = .data$park_temperature_high)`.
-#' An expression such as `aes(x = factor(park_extra_magic_morning))` is
-#' titled with the expression instead. gt (>= 0.9.0) uses the labels as the
-#' default column labels in `gt::gt()`, and gtsummary uses them as row labels.
+#' For expressions such as `aes(x = factor(park_extra_magic_morning))`,
+#' ggplot2 uses the expression itself as the title. gt (>= 0.9.0) uses the
+#' labels as the default column labels in `gt::gt()`, and gtsummary uses them
+#' as row labels.
 #'
-#' @section Reading, overriding and removing labels:
-#' Read a label with `attr(x, "label")`, or every label of a dataset with
-#' `vapply(data, attr, character(1), which = "label")`.
-#' `labelled::var_label()` reads them too, if that package is installed.
+#' @section Reading, overriding, and removing labels:
+#' Use `attr(x, "label")` to read one label or
+#' `vapply(data, attr, character(1), which = "label")` to read all labels in a
+#' dataset. If labelled is installed, `labelled::var_label()` also reads them.
 #'
 #' Titles set explicitly take precedence over the labels: use
 #' `ggplot2::labs()` in a plot and `gt::cols_label()` in a table.
 #'
-#' Remove a label with `attr(x, "label") <- NULL`. To remove the labels of
-#' every column of a data frame, use
+#' Remove a label with `attr(x, "label") <- NULL`. To remove all column
+#' labels from a data frame, use
 #' `data[] <- lapply(data, function(x) { attr(x, "label") <- NULL; x })`.
 #'
 #' @section When labels are kept or dropped:
-#' Labels are attributes, so they follow R's usual rules for attributes:
+#' R operations can preserve or drop label attributes.
 #'
 #' * `dplyr::filter()`, `dplyr::select()`, `dplyr::arrange()`,
 #'   `dplyr::rename()` and `dplyr::left_join()` keep the labels of date,
 #'   numeric and character columns.
-#' * Summaries (the results of `dplyr::summarise()`), comparisons, `factor()`
-#'   and `as.numeric()` drop them.
+#' * `dplyr::summarise()`, comparisons, `factor()`, and `as.numeric()` drop
+#'   labels.
 #' * The time-of-day columns, which have class `hms` (`park_open`,
 #'   `park_close`, and the opening, closing, parade, fireworks and show times
-#'   in [parks_metadata_raw]), lose their labels on any row subset, including
-#'   `dplyr::filter()`, `dplyr::slice()` and joins.
+#'   in [parks_metadata_raw]), lose their labels when you subset rows,
+#'   including when you use `dplyr::filter()`, `dplyr::slice()`, or joins.
 #' * Arithmetic and `dplyr::lag()` keep the label, so a derived column can
 #'   carry a label that no longer describes it. For example,
 #'   `park_temperature_high / 150` still carries the label
-#'   "Historic high temperature (F)". Relabel or remove the label of a derived
-#'   column before you plot or tabulate it.
+#'   "Historic high temperature (F)". Update or remove a derived column's
+#'   label before plotting or tabulating it.
 #'
 #' @examples
 #' # Read one label, then every label of a dataset
@@ -75,7 +75,7 @@
 #'     ggplot2::geom_point(na.rm = TRUE)
 #'   print(p)
 #'
-#'   # An explicit title wins
+#'   # An explicit title overrides the default
 #'   p <- p + ggplot2::labs(x = "High temperature (F)")
 #'   ggplot2::get_labs(p)$x
 #' }

@@ -25,8 +25,9 @@ A dataset containing Slinky Dog Dash wait times.
 }
 \section{Variable labels}{
 
-Each column carries a \code{label} attribute, which ggplot2 and gt use as
-default titles. See \link{variable_labels} for how to use or remove them.\tabular{ll}{
+Each column has a \code{label} attribute. ggplot2 uses these labels as default
+axis and legend titles, and gt uses them as default column labels. See
+\link{variable_labels} for instructions on using or removing labels.\tabular{ll}{
    Column \tab Label \cr
    \code{park_date} \tab Date \cr
    \code{wait_datetime} \tab Date and time of wait \cr
