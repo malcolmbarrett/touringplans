@@ -1,6 +1,5 @@
 library(tidyverse)
 library(lubridate)
-library(touringplans)
 library(glue)
 
 group_hourly <- function(x, y) {
@@ -70,31 +69,31 @@ d <- bind_rows(d) %>%
   left_join(attraction_datasets, by = "dataset_name")
 
 d %>%
-  left_join(parks_metadata, by = c("park_date" = "date")) %>%
+  left_join(parks_metadata_raw, by = c("park_date" = "date")) %>%
   mutate(
     open = case_when(
       grepl("Hollywood", park) ~ hsopen,
       grepl("Epcot", park) ~ epopen,
       grepl("Animal", park) ~ akopen,
-      grepl("Magic", park) ~ mkopen,
+      grepl("Magic", park) ~ mkopen
     ),
     close = case_when(
       grepl("Hollywood", park) ~ hsclose,
       grepl("Epcot", park) ~ epclose,
       grepl("Animal", park) ~ akclose,
-      grepl("Magic", park) ~ mkclose,
+      grepl("Magic", park) ~ mkclose
     ),
     extra_magic_morning = case_when(
       grepl("Hollywood", park) ~ hsemhmorn,
       grepl("Epcot", park) ~ epemhmorn,
       grepl("Animal", park) ~ akemhmorn,
-      grepl("Magic", park) ~ mkemhmorn,
+      grepl("Magic", park) ~ mkemhmorn
     ),
     extra_magic_evening = case_when(
       grepl("Hollywood", park) ~ hsemheve,
       grepl("Epcot", park) ~ epemheve,
       grepl("Animal", park) ~ akemheve,
-      grepl("Magic", park) ~ mkemheve,
+      grepl("Magic", park) ~ mkemheve
     )
   ) %>%
   select(
@@ -143,5 +142,7 @@ touringplans_2018 %>%
     attraction_name == "Seven Dwarfs Mine Train"
   ) -> seven_dwarfs_train_2018
 
-usethis::use_data(touringplans_2018, overwrite = TRUE)
-usethis::use_data(seven_dwarfs_train_2018, overwrite = TRUE)
+touringplans_2018 <- add_labels(touringplans_2018)
+usethis::use_data(touringplans_2018, overwrite = TRUE, version = 2)
+seven_dwarfs_train_2018 <- add_labels(seven_dwarfs_train_2018)
+usethis::use_data(seven_dwarfs_train_2018, overwrite = TRUE, version = 2)

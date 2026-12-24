@@ -198,14 +198,16 @@ dd <- read_csv(
 dd <- dd[tolower(dd$var) %in% names(touringplans_metadata), ]
 fix_quote <- function(x) gsub("'", "\\\\'", x)
 
-clipr::write_clip(
-  glue::glue_data(
-    dd,
-    "#'   \\item{<tolower(var)>}{<fix_quote(desc)>, <format>}",
-    .open = "<",
-    .close = ">"
+if (interactive()) {
+  clipr::write_clip(
+    glue::glue_data(
+      dd,
+      "#'   \\item{<tolower(var)>}{<fix_quote(desc)>, <format>}",
+      .open = "<",
+      .close = ">"
+    )
   )
-)
-parks_metadata_raw <- touringplans_metadata
+}
+parks_metadata_raw <- add_labels(touringplans_metadata)
 
-usethis::use_data(parks_metadata_raw, overwrite = TRUE)
+usethis::use_data(parks_metadata_raw, overwrite = TRUE, version = 2)

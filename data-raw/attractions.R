@@ -92,6 +92,7 @@ attraction_datasets %>%
     average_wait_per_hundred
   ) -> attraction_datasets
 
-usethis::use_data(attractions, overwrite = TRUE)
-attractions_metadata <- attraction_datasets
-usethis::use_data(attractions_metadata, overwrite = TRUE)
+attractions <- add_labels(attractions)
+usethis::use_data(attractions, overwrite = TRUE, version = 2)
+attractions_metadata <- add_labels(attraction_datasets)
+usethis::use_data(attractions_metadata, overwrite = TRUE, version = 2)
