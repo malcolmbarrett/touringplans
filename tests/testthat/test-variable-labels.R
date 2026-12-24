@@ -1,0 +1,31 @@
+test_that("label_table() has a row for every column of every dataset", {
+  for (name in dataset_names()) {
+    data <- load_dataset(name)
+    table <- strsplit(label_table(data), "\n", fixed = TRUE)[[1]]
+    rows <- table[-(1:2)]
+    expect_length(rows, ncol(data))
+    expect_identical(
+      rows,
+      paste0("| `", names(data), "` | ", vapply(data, label_of, ""), " |"),
+      info = name
+    )
+  }
+})
+
+test_that("label_table() escapes markdown in labels", {
+  data <- data.frame(x = 1)
+  attr(data$x, "label") <- "Share of *all* guests | 100%"
+  expect_identical(
+    label_table(data),
+    paste(
+      "| Column | Label |",
+      "|:-------|:------|",
+      "| `x` | Share of \\*all\\* guests \\| 100\\% |",
+      sep = "\n"
+    )
+  )
+})
+
+test_that("label_table() errors on a column without a label", {
+  expect_error(label_table(data.frame(x = 1)))
+})
