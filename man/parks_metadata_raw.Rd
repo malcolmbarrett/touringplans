@@ -7,7 +7,7 @@
 \format{
 A data frame with 2079 rows and 181 variables:
 \describe{
-\item{date}{Park Day (not actual date stamp of the wait time, since some are after midnight), MM/DD/YYY}
+\item{date}{Park Day (not actual date stamp of the wait time, since some are after midnight), Date}
 \item{wdw_ticket_season}{Walt Disney World Single Day Price Type, alphanumeric}
 \item{dayofweek}{Day of Week, numeric}
 \item{dayofyear}{Day of Year (0 to 365), numeric}
@@ -25,9 +25,9 @@ A data frame with 2079 rows and 181 variables:
 \item{wdwevent}{WDW Event, Boolean}
 \item{wdwrace}{WDW Race, Boolean}
 \item{wdwseason}{WDW Season, alphanumeric}
-\item{wdwmaxtemp}{WDW Max Temperature, numeric}
-\item{wdwmintemp}{WDW Min Temperature, numeric}
-\item{wdwmeantemp}{WDW Average Temperature, numeric}
+\item{wdwmaxtemp}{Historic WDW high temperature recorded on that day (in degrees Fahrenheit), numeric}
+\item{wdwmintemp}{Historic WDW low temperature recorded on that day (in degrees Fahrenheit), numeric}
+\item{wdwmeantemp}{Historic WDW average temperature recorded on that day (in degrees Fahrenheit), numeric}
 \item{mkeventn}{Magic Kingdom Event Code, alphanumeric}
 \item{mkevent}{Magic Kingdom Event, Boolean}
 \item{epeventn}{Epcot Event Code, alphanumeric}
@@ -110,7 +110,7 @@ A data frame with 2079 rows and 181 variables:
 \item{epopen}{Opening Hour for Epcot, HH:MM}
 \item{epclose}{Closing Hour for Epcot, HH:MM}
 \item{ephours}{Total Opening Hours for Epcot, numeric}
-\item{epemhopen}{Epcot Kingdom Extra Magic Hour Opening Time, HH:MM}
+\item{epemhopen}{Epcot Extra Magic Hour Opening Time, HH:MM}
 \item{epemhclose}{Epcot Extra Magic Hour Closing Time, HH:MM}
 \item{epopenyest}{Yesterday\'s Opening Hour for Epcot, HH:MM}
 \item{epcloseyest}{Yesterday\'s Closing Hour for Epcot, HH:MM}
@@ -140,8 +140,8 @@ A data frame with 2079 rows and 181 variables:
 \item{akopentom}{Tomorrow\'s Opening Hour for Animal Kingdom, HH:MM}
 \item{akclosetom}{Tomorrow\'s Closing Hour for Animal Kingdom, HH:MM}
 \item{akhourstom}{Tomorrow\'s Total Opening Hours for Animal Kingdom, numeric}
-\item{weather_wdwhigh}{Historical High Temperature, numeric}
-\item{weather_wdwlow}{Historical Low Temperature, numeric}
+\item{weather_wdwhigh}{Normal (long-run average) WDW high temperature for that date (in degrees Fahrenheit), numeric}
+\item{weather_wdwlow}{Normal (long-run average) WDW low temperature for that date (in degrees Fahrenheit), numeric}
 \item{weather_wdwprecip}{Historical Precipitation, numeric}
 \item{capacitylost_mk}{Total hourly capacity lost on that park day (due to attraction closures), numeric}
 \item{capacitylost_ep}{Total hourly capacity lost on that park day, numeric}
@@ -155,7 +155,7 @@ A data frame with 2079 rows and 181 variables:
 \item{mkprddt1}{1st Parade Time at Magic Kingdom, HH:MM}
 \item{mkprddt2}{2nd Parade Time at Magic Kingdom, HH:MM}
 \item{mkprddn}{Magic Kingdom Day Time Parade Name, alphanumeric}
-\item{mkprdngt}{Number of Night Time Parades at Magic Kingdom, Boolean}
+\item{mkprdngt}{Number of Night Time Parades at Magic Kingdom, numeric}
 \item{mkprdnt1}{1st Night Parade Time at Magic Kingdom, HH:MM}
 \item{mkprdnt2}{2nd Night Parade Time at Magic Kingdom, HH:MM}
 \item{mkprdnn}{Magic Kingdom Night Parade Name, alphanumeric}
@@ -191,7 +191,7 @@ A data frame with 2079 rows and 181 variables:
 }
 }
 \source{
-"metadata.csv" Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
+\code{metadata.csv} Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
 \url{https://touringplans.com/walt-disney-world/crowd-calendar#DataSets}, Accessed 28 August 2023
 }
 \usage{
@@ -200,4 +200,193 @@ parks_metadata_raw
 \description{
 A dataset containing daily details on Disney World Parks
 }
+\section{Variable labels}{
+
+Each column carries a \code{label} attribute, which ggplot2 and gt use as
+default titles. See \link{variable_labels} for how to use or remove them.\tabular{ll}{
+   Column \tab Label \cr
+   \code{date} \tab Date \cr
+   \code{wdw_ticket_season} \tab Ticket season \cr
+   \code{dayofweek} \tab Day of week \cr
+   \code{dayofyear} \tab Day of year \cr
+   \code{weekofyear} \tab Week of year \cr
+   \code{monthofyear} \tab Month \cr
+   \code{year} \tab Year \cr
+   \code{season} \tab Season \cr
+   \code{holidaypx} \tab Days from nearest holiday \cr
+   \code{holidaym} \tab Holiday metric \cr
+   \code{holidayn} \tab Holiday code \cr
+   \code{holiday} \tab Holiday \cr
+   \code{wdwticketseason} \tab One-day ticket season \cr
+   \code{wdwracen} \tab Walt Disney World race code \cr
+   \code{wdweventn} \tab Walt Disney World event code \cr
+   \code{wdwevent} \tab Walt Disney World event \cr
+   \code{wdwrace} \tab Walt Disney World race \cr
+   \code{wdwseason} \tab Walt Disney World season \cr
+   \code{wdwmaxtemp} \tab Historic high temperature (F) \cr
+   \code{wdwmintemp} \tab Historic low temperature (F) \cr
+   \code{wdwmeantemp} \tab Historic average temperature (F) \cr
+   \code{mkeventn} \tab Magic Kingdom event code \cr
+   \code{mkevent} \tab Magic Kingdom event \cr
+   \code{epeventn} \tab Epcot event code \cr
+   \code{epevent} \tab Epcot event \cr
+   \code{hseventn} \tab Hollywood Studios event code \cr
+   \code{hsevent} \tab Hollywood Studios event \cr
+   \code{akeventn} \tab Animal Kingdom event code \cr
+   \code{akevent} \tab Animal Kingdom event \cr
+   \code{holidayj} \tab Jewish holiday \cr
+   \code{insession} \tab Schools in session \cr
+   \code{insession_enrollment} \tab Schools in session, weighted by enrollment \cr
+   \code{insession_wdw} \tab Schools in session, Walt Disney World markets \cr
+   \code{insession_dlr} \tab Schools in session, Disneyland Resort markets \cr
+   \code{insession_sqrt_wdw} \tab Schools in session, weighted by distance to Walt Disney World \cr
+   \code{insession_sqrt_dlr} \tab Schools in session, weighted by distance to Disneyland Resort \cr
+   \code{insession_california} \tab Schools in session, California \cr
+   \code{insession_dc} \tab Schools in session, Washington, D.C. \cr
+   \code{insession_central_fl} \tab Schools in session, Central Florida \cr
+   \code{insession_drive1_fl} \tab Schools in session, Florida drive market 1 \cr
+   \code{insession_drive2_fl} \tab Schools in session, Florida drive market 2 \cr
+   \code{insession_drive_ca} \tab Schools in session, California drive market \cr
+   \code{insession_florida} \tab Schools in session, Florida \cr
+   \code{insession_mardi_gras} \tab Schools in session, Mardi Gras states \cr
+   \code{insession_midwest} \tab Schools in session, Midwest \cr
+   \code{insession_ny_nj} \tab Schools in session, New York and New Jersey \cr
+   \code{insession_ny_nj_pa} \tab Schools in session, New York, New Jersey and Pennsylvania \cr
+   \code{insession_new_england} \tab Schools in session, New England \cr
+   \code{insession_new_jersey} \tab Schools in session, New Jersey \cr
+   \code{insession_nothwest} \tab Schools in session, Northwest \cr
+   \code{insession_planes} \tab Schools in session, Plains states \cr
+   \code{insession_socal} \tab Schools in session, Southern California \cr
+   \code{insession_southwest} \tab Schools in session, Southwest \cr
+   \code{mkemhmorn} \tab Magic Kingdom Extra Magic Morning \cr
+   \code{mkemhmyest} \tab Magic Kingdom Extra Magic Morning, yesterday \cr
+   \code{mkemhmtom} \tab Magic Kingdom Extra Magic Morning, tomorrow \cr
+   \code{mkemheve} \tab Magic Kingdom Extra Magic Evening \cr
+   \code{mkhoursemh} \tab Magic Kingdom hours open including Extra Magic Hours \cr
+   \code{mkhoursemhyest} \tab Magic Kingdom hours open including Extra Magic Hours, yesterday \cr
+   \code{mkhoursemhtom} \tab Magic Kingdom hours open including Extra Magic Hours, tomorrow \cr
+   \code{mkemheyest} \tab Magic Kingdom Extra Magic Evening, yesterday \cr
+   \code{mkemhetom} \tab Magic Kingdom Extra Magic Evening, tomorrow \cr
+   \code{epemhmorn} \tab Epcot Extra Magic Morning \cr
+   \code{epemhmyest} \tab Epcot Extra Magic Morning, yesterday \cr
+   \code{epemhmtom} \tab Epcot Extra Magic Morning, tomorrow \cr
+   \code{epemheve} \tab Epcot Extra Magic Evening \cr
+   \code{epemheyest} \tab Epcot Extra Magic Evening, yesterday \cr
+   \code{epemhetom} \tab Epcot Extra Magic Evening, tomorrow \cr
+   \code{ephoursemh} \tab Epcot hours open including Extra Magic Hours \cr
+   \code{ephoursemhyest} \tab Epcot hours open including Extra Magic Hours, yesterday \cr
+   \code{ephoursemhtom} \tab Epcot hours open including Extra Magic Hours, tomorrow \cr
+   \code{hsemhmorn} \tab Hollywood Studios Extra Magic Morning \cr
+   \code{hsemhmyest} \tab Hollywood Studios Extra Magic Morning, yesterday \cr
+   \code{hsemhmtom} \tab Hollywood Studios Extra Magic Morning, tomorrow \cr
+   \code{hsemheve} \tab Hollywood Studios Extra Magic Evening \cr
+   \code{hsemheyest} \tab Hollywood Studios Extra Magic Evening, yesterday \cr
+   \code{hsemhetom} \tab Hollywood Studios Extra Magic Evening, tomorrow \cr
+   \code{hshoursemh} \tab Hollywood Studios hours open including Extra Magic Hours \cr
+   \code{hshoursemhyest} \tab Hollywood Studios hours open including Extra Magic Hours, yesterday \cr
+   \code{hshoursemhtom} \tab Hollywood Studios hours open including Extra Magic Hours, tomorrow \cr
+   \code{akemhmorn} \tab Animal Kingdom Extra Magic Morning \cr
+   \code{akemhmyest} \tab Animal Kingdom Extra Magic Morning, yesterday \cr
+   \code{akemhmtom} \tab Animal Kingdom Extra Magic Morning, tomorrow \cr
+   \code{akemheve} \tab Animal Kingdom Extra Magic Evening \cr
+   \code{akemheyest} \tab Animal Kingdom Extra Magic Evening, yesterday \cr
+   \code{akemhetom} \tab Animal Kingdom Extra Magic Evening, tomorrow \cr
+   \code{akhoursemh} \tab Animal Kingdom hours open including Extra Magic Hours \cr
+   \code{akhoursemhyest} \tab Animal Kingdom hours open including Extra Magic Hours, yesterday \cr
+   \code{akhoursemhtom} \tab Animal Kingdom hours open including Extra Magic Hours, tomorrow \cr
+   \code{mkopen} \tab Magic Kingdom open time \cr
+   \code{mkclose} \tab Magic Kingdom close time \cr
+   \code{mkhours} \tab Magic Kingdom hours open \cr
+   \code{mkemhopen} \tab Magic Kingdom Extra Magic Hours open time \cr
+   \code{mkemhclose} \tab Magic Kingdom Extra Magic Hours close time \cr
+   \code{mkopenyest} \tab Magic Kingdom open time, yesterday \cr
+   \code{mkcloseyest} \tab Magic Kingdom close time, yesterday \cr
+   \code{mkhoursyest} \tab Magic Kingdom hours open, yesterday \cr
+   \code{mkopentom} \tab Magic Kingdom open time, tomorrow \cr
+   \code{mkclosetom} \tab Magic Kingdom close time, tomorrow \cr
+   \code{mkhourstom} \tab Magic Kingdom hours open, tomorrow \cr
+   \code{epopen} \tab Epcot open time \cr
+   \code{epclose} \tab Epcot close time \cr
+   \code{ephours} \tab Epcot hours open \cr
+   \code{epemhopen} \tab Epcot Extra Magic Hours open time \cr
+   \code{epemhclose} \tab Epcot Extra Magic Hours close time \cr
+   \code{epopenyest} \tab Epcot open time, yesterday \cr
+   \code{epcloseyest} \tab Epcot close time, yesterday \cr
+   \code{ephoursyest} \tab Epcot hours open, yesterday \cr
+   \code{epopentom} \tab Epcot open time, tomorrow \cr
+   \code{epclosetom} \tab Epcot close time, tomorrow \cr
+   \code{ephourstom} \tab Epcot hours open, tomorrow \cr
+   \code{hsopen} \tab Hollywood Studios open time \cr
+   \code{hsclose} \tab Hollywood Studios close time \cr
+   \code{hshours} \tab Hollywood Studios hours open \cr
+   \code{hsemhopen} \tab Hollywood Studios Extra Magic Hours open time \cr
+   \code{hsemhclose} \tab Hollywood Studios Extra Magic Hours close time \cr
+   \code{hsopenyest} \tab Hollywood Studios open time, yesterday \cr
+   \code{hscloseyest} \tab Hollywood Studios close time, yesterday \cr
+   \code{hshoursyest} \tab Hollywood Studios hours open, yesterday \cr
+   \code{hsopentom} \tab Hollywood Studios open time, tomorrow \cr
+   \code{hsclosetom} \tab Hollywood Studios close time, tomorrow \cr
+   \code{hshourstom} \tab Hollywood Studios hours open, tomorrow \cr
+   \code{akopen} \tab Animal Kingdom open time \cr
+   \code{akclose} \tab Animal Kingdom close time \cr
+   \code{akhours} \tab Animal Kingdom hours open \cr
+   \code{akemhopen} \tab Animal Kingdom Extra Magic Hours open time \cr
+   \code{akemhclose} \tab Animal Kingdom Extra Magic Hours close time \cr
+   \code{akopenyest} \tab Animal Kingdom open time, yesterday \cr
+   \code{akcloseyest} \tab Animal Kingdom close time, yesterday \cr
+   \code{akhoursyest} \tab Animal Kingdom hours open, yesterday \cr
+   \code{akopentom} \tab Animal Kingdom open time, tomorrow \cr
+   \code{akclosetom} \tab Animal Kingdom close time, tomorrow \cr
+   \code{akhourstom} \tab Animal Kingdom hours open, tomorrow \cr
+   \code{weather_wdwhigh} \tab Normal high temperature (F) \cr
+   \code{weather_wdwlow} \tab Normal low temperature (F) \cr
+   \code{weather_wdwprecip} \tab Normal precipitation (in) \cr
+   \code{capacitylost_mk} \tab Magic Kingdom capacity lost \cr
+   \code{capacitylost_ep} \tab Epcot capacity lost \cr
+   \code{capacitylost_hs} \tab Hollywood Studios capacity lost \cr
+   \code{capacitylost_ak} \tab Animal Kingdom capacity lost \cr
+   \code{capacitylostwgt_mk} \tab Magic Kingdom capacity lost, weighted by popularity \cr
+   \code{capacitylostwgt_ep} \tab Epcot capacity lost, weighted by popularity \cr
+   \code{capacitylostwgt_hs} \tab Hollywood Studios capacity lost, weighted by popularity \cr
+   \code{capacitylostwgt_ak} \tab Animal Kingdom capacity lost, weighted by popularity \cr
+   \code{mkprdday} \tab Number of Magic Kingdom daytime parades \cr
+   \code{mkprddt1} \tab Magic Kingdom first daytime parade time \cr
+   \code{mkprddt2} \tab Magic Kingdom second daytime parade time \cr
+   \code{mkprddn} \tab Magic Kingdom daytime parade name \cr
+   \code{mkprdngt} \tab Number of Magic Kingdom nighttime parades \cr
+   \code{mkprdnt1} \tab Magic Kingdom first nighttime parade time \cr
+   \code{mkprdnt2} \tab Magic Kingdom second nighttime parade time \cr
+   \code{mkprdnn} \tab Magic Kingdom nighttime parade name \cr
+   \code{mkfirewk} \tab Number of Magic Kingdom fireworks shows \cr
+   \code{mkfiret1} \tab Magic Kingdom first fireworks time \cr
+   \code{mkfiret2} \tab Magic Kingdom second fireworks time \cr
+   \code{mkfiren} \tab Magic Kingdom fireworks name \cr
+   \code{epfirewk} \tab Number of Epcot fireworks shows \cr
+   \code{epfiret1} \tab Epcot first fireworks time \cr
+   \code{epfiret2} \tab Epcot second fireworks time \cr
+   \code{epfiren} \tab Epcot fireworks name \cr
+   \code{hsprdday} \tab Number of Hollywood Studios daytime parades \cr
+   \code{hsprddt1} \tab Hollywood Studios first daytime parade time \cr
+   \code{hsprddn} \tab Hollywood Studios daytime parade name \cr
+   \code{hsfirewk} \tab Number of Hollywood Studios fireworks shows \cr
+   \code{hsfiret1} \tab Hollywood Studios first fireworks time \cr
+   \code{hsfiret2} \tab Hollywood Studios second fireworks time \cr
+   \code{hsfiren} \tab Hollywood Studios fireworks name \cr
+   \code{hsshwngt} \tab Number of Hollywood Studios nighttime shows \cr
+   \code{hsshwnt1} \tab Hollywood Studios first nighttime show time \cr
+   \code{hsshwnt2} \tab Hollywood Studios second nighttime show time \cr
+   \code{hsshwnn} \tab Hollywood Studios nighttime show name \cr
+   \code{hsfirewks} \tab Number of Hollywood Studios fireworks shows (alternate) \cr
+   \code{akprdday} \tab Number of Animal Kingdom daytime parades \cr
+   \code{akprddt1} \tab Animal Kingdom first daytime parade time \cr
+   \code{akprddt2} \tab Animal Kingdom second daytime parade time \cr
+   \code{akprddn} \tab Animal Kingdom daytime parade name \cr
+   \code{akfiren} \tab Animal Kingdom fireworks name \cr
+   \code{akshwngt} \tab Number of Animal Kingdom nighttime shows \cr
+   \code{akshwnt1} \tab Animal Kingdom first nighttime show time \cr
+   \code{akshwnt2} \tab Animal Kingdom second nighttime show time \cr
+   \code{akshwnn} \tab Animal Kingdom nighttime show name \cr
+}
+}
+
 \keyword{datasets}

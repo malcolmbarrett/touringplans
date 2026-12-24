@@ -4,6 +4,7 @@
 # touringplans
 
 <!-- badges: start -->
+
 <!-- badges: end -->
 
 The goal of touringplans is to provide access to Disney World Ride Wait
@@ -13,8 +14,11 @@ Time Datasets curated by the
 ## Installation
 
 <!-- You can install the released version of touringplans from [CRAN](https://CRAN.R-project.org) with: -->
+
 <!-- ``` r -->
+
 <!-- install.packages("touringplans") -->
+
 <!-- ``` -->
 
 You can install the development version of touringplans with:
@@ -59,7 +63,7 @@ touringplans_2018 %>%
 #> 14 Toy Story Mania!                                       5045
 ```
 
-We can aggregate the hourly posted wait time data into an avarage wait
+We can aggregate the hourly posted wait time data into an average wait
 time by day for each ride.
 
 ``` r
@@ -108,9 +112,9 @@ ggplot(agg_2018, aes(x = park_date, y = average_diff)) +
        color = "Ticket Season")
 ```
 
-<img src="man/figures/README-unnamed-chunk-6-1.png" width="100%" /> We
-can see that there are some attractions that this holds true for moreso
-than others.
+<img src="man/figures/README-unnamed-chunk-6-1.png" alt="" width="100%" />
+We can see that there are some attractions that this holds true for more
+so than others.
 
 ``` r
 library(ggridges)
@@ -125,4 +129,30 @@ ggplot(agg_2018, aes(x = average_diff, y = park_ticket_season, fill = park_ticke
        y = "Ticket Season")
 ```
 
-<img src="man/figures/README-unnamed-chunk-7-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-7-1.png" alt="" width="100%" />
+
+## Variable labels
+
+Every column of every dataset carries a short `label` attribute. ggplot2
+(\>= 4.0.0) uses it as the default axis and legend title, and gt (\>=
+0.9.0) uses it as the default column label, so plots and tables get
+readable titles without extra code. Titles set with `labs()` or
+`gt::cols_label()` take precedence. See `?variable_labels` for details,
+including when labels are dropped and how to remove them.
+
+``` r
+library(ggplot2)
+# The axes are titled "Historic high temperature (F)" and
+# "Average posted wait (minutes)"
+ggplot(
+  seven_dwarfs_train_2018,
+  aes(x = park_temperature_high, y = wait_minutes_posted_avg)
+) +
+  geom_point()
+
+library(gt)
+# The columns are titled "Date" and "Average posted wait (minutes)"
+seven_dwarfs_train_2018[c("park_date", "wait_minutes_posted_avg")] |>
+  head() |>
+  gt()
+```

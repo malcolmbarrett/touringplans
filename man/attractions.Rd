@@ -5,12 +5,12 @@
 \alias{attractions}
 \title{Attraction meta data}
 \format{
-A data frame with 87 rows and 8 variables:
+A data frame with 95 rows and 9 variables:
 \describe{
 \item{code}{Code for attraction, alphanumeric}
 \item{name}{Disney's official attraction name, alphanumeric}
 \item{short_name}{Short name, alphanumeric}
-\item{state}{State park is located in (Flordia or California), alphanumeric}
+\item{state}{State park is located in (Florida or California), alphanumeric}
 \item{park}{Disney theme park where the attraction is located}
 \item{land}{Section of the park an attraction is located}
 \item{opened_on}{Attraction's opening date, date}
@@ -19,7 +19,7 @@ A data frame with 87 rows and 8 variables:
 }
 }
 \source{
-"entities.csv" Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
+\code{entities.csv} Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
 \url{https://touringplans.com/walt-disney-world/crowd-calendar#DataSets}, Accessed 28 August 2023
 }
 \usage{
@@ -28,4 +28,21 @@ attractions
 \description{
 A dataset containing data about Disney theme park attractions.
 }
+\section{Variable labels}{
+
+Each column carries a \code{label} attribute, which ggplot2 and gt use as
+default titles. See \link{variable_labels} for how to use or remove them.\tabular{ll}{
+   Column \tab Label \cr
+   \code{code} \tab Attraction code \cr
+   \code{name} \tab Attraction \cr
+   \code{short_name} \tab Attraction (short name) \cr
+   \code{state} \tab State \cr
+   \code{park} \tab Park \cr
+   \code{land} \tab Land \cr
+   \code{opened_on} \tab Opening date \cr
+   \code{duration} \tab Attraction duration (minutes) \cr
+   \code{average_wait_per_hundred} \tab Average wait per 100 guests (minutes) \cr
+}
+}
+
 \keyword{datasets}

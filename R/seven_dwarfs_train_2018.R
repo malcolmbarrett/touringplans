@@ -20,6 +20,12 @@
 #'   \item{park_temperature_average}{Historical Average Temperature, numeric}
 #'   \item{park_temperature_high}{Historical High Temperature, numeric}
 #' }
+#' @section Variable labels:
+#' Each column carries a `label` attribute, which ggplot2 and gt use as
+#' default titles. See [variable_labels] for how to use or remove them.
+#'
+#' `r label_table(seven_dwarfs_train_2018)`
+#'
 #' @source Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
 #' \url{https://touringplans.com/walt-disney-world/crowd-calendar#DataSets}, Accessed 28 August 2023
 "seven_dwarfs_train_2018"

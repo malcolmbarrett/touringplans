@@ -37,4 +37,29 @@ touringplans_2018
 A dataset containing hourly average posted and actual wait times for
 select Disney World attractions in 2018
 }
+\section{Variable labels}{
+
+Each column carries a \code{label} attribute, which ggplot2 and gt use as
+default titles. See \link{variable_labels} for how to use or remove them.\tabular{ll}{
+   Column \tab Label \cr
+   \code{park_date} \tab Date \cr
+   \code{wait_hour} \tab Hour of day \cr
+   \code{attraction_name} \tab Attraction \cr
+   \code{wait_minutes_actual_avg} \tab Average actual wait (minutes) \cr
+   \code{wait_minutes_posted_avg} \tab Average posted wait (minutes) \cr
+   \code{attraction_wait_per_hundred_average} \tab Average wait per 100 guests (minutes) \cr
+   \code{attraction_duration} \tab Attraction duration (minutes) \cr
+   \code{attraction_park} \tab Park \cr
+   \code{attraction_land} \tab Land \cr
+   \code{park_open} \tab Open time \cr
+   \code{park_close} \tab Close time \cr
+   \code{park_extra_magic_morning} \tab Extra Magic Morning \cr
+   \code{park_extra_magic_evening} \tab Extra Magic Evening \cr
+   \code{park_ticket_season} \tab Ticket season \cr
+   \code{park_temperature_average} \tab Historic average temperature (F) \cr
+   \code{park_temperature_high} \tab Historic high temperature (F) \cr
+   \code{attraction_short_name} \tab Attraction (short name) \cr
+}
+}
+
 \keyword{datasets}

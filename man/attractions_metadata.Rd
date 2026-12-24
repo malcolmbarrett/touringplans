@@ -18,7 +18,7 @@ A data frame with 14 rows and 8 variables:
 }
 }
 \source{
-"entities.csv" Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
+\code{entities.csv} Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
 \url{https://touringplans.com/walt-disney-world/crowd-calendar#DataSets}, Accessed 28 August 2023
 }
 \usage{
@@ -27,4 +27,20 @@ attractions_metadata
 \description{
 A dataset containing data about Disney theme park attractions.
 }
+\section{Variable labels}{
+
+Each column carries a \code{label} attribute, which ggplot2 and gt use as
+default titles. See \link{variable_labels} for how to use or remove them.\tabular{ll}{
+   Column \tab Label \cr
+   \code{dataset_name} \tab Dataset name \cr
+   \code{name} \tab Attraction \cr
+   \code{short_name} \tab Attraction (short name) \cr
+   \code{park} \tab Park \cr
+   \code{land} \tab Land \cr
+   \code{opened_on} \tab Opening date \cr
+   \code{duration} \tab Attraction duration (minutes) \cr
+   \code{average_wait_per_hundred} \tab Average wait per 100 guests (minutes) \cr
+}
+}
+
 \keyword{datasets}

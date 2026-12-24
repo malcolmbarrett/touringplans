@@ -4,7 +4,7 @@
 #'
 #' @format A data frame with 2079 rows and 181 variables:
 #' \describe{
-#'   \item{date}{Park Day (not actual date stamp of the wait time, since some are after midnight), MM/DD/YYY}
+#'   \item{date}{Park Day (not actual date stamp of the wait time, since some are after midnight), Date}
 #'   \item{wdw_ticket_season}{Walt Disney World Single Day Price Type, alphanumeric}
 #'   \item{dayofweek}{Day of Week, numeric}
 #'   \item{dayofyear}{Day of Year (0 to 365), numeric}
@@ -22,9 +22,9 @@
 #'   \item{wdwevent}{WDW Event, Boolean}
 #'   \item{wdwrace}{WDW Race, Boolean}
 #'   \item{wdwseason}{WDW Season, alphanumeric}
-#'   \item{wdwmaxtemp}{WDW Max Temperature, numeric}
-#'   \item{wdwmintemp}{WDW Min Temperature, numeric}
-#'   \item{wdwmeantemp}{WDW Average Temperature, numeric}
+#'   \item{wdwmaxtemp}{Historic WDW high temperature recorded on that day (in degrees Fahrenheit), numeric}
+#'   \item{wdwmintemp}{Historic WDW low temperature recorded on that day (in degrees Fahrenheit), numeric}
+#'   \item{wdwmeantemp}{Historic WDW average temperature recorded on that day (in degrees Fahrenheit), numeric}
 #'   \item{mkeventn}{Magic Kingdom Event Code, alphanumeric}
 #'   \item{mkevent}{Magic Kingdom Event, Boolean}
 #'   \item{epeventn}{Epcot Event Code, alphanumeric}
@@ -107,7 +107,7 @@
 #'   \item{epopen}{Opening Hour for Epcot, HH:MM}
 #'   \item{epclose}{Closing Hour for Epcot, HH:MM}
 #'   \item{ephours}{Total Opening Hours for Epcot, numeric}
-#'   \item{epemhopen}{Epcot Kingdom Extra Magic Hour Opening Time, HH:MM}
+#'   \item{epemhopen}{Epcot Extra Magic Hour Opening Time, HH:MM}
 #'   \item{epemhclose}{Epcot Extra Magic Hour Closing Time, HH:MM}
 #'   \item{epopenyest}{Yesterday\'s Opening Hour for Epcot, HH:MM}
 #'   \item{epcloseyest}{Yesterday\'s Closing Hour for Epcot, HH:MM}
@@ -137,8 +137,8 @@
 #'   \item{akopentom}{Tomorrow\'s Opening Hour for Animal Kingdom, HH:MM}
 #'   \item{akclosetom}{Tomorrow\'s Closing Hour for Animal Kingdom, HH:MM}
 #'   \item{akhourstom}{Tomorrow\'s Total Opening Hours for Animal Kingdom, numeric}
-#'   \item{weather_wdwhigh}{Historical High Temperature, numeric}
-#'   \item{weather_wdwlow}{Historical Low Temperature, numeric}
+#'   \item{weather_wdwhigh}{Normal (long-run average) WDW high temperature for that date (in degrees Fahrenheit), numeric}
+#'   \item{weather_wdwlow}{Normal (long-run average) WDW low temperature for that date (in degrees Fahrenheit), numeric}
 #'   \item{weather_wdwprecip}{Historical Precipitation, numeric}
 #'   \item{capacitylost_mk}{Total hourly capacity lost on that park day (due to attraction closures), numeric}
 #'   \item{capacitylost_ep}{Total hourly capacity lost on that park day, numeric}
@@ -152,7 +152,7 @@
 #'   \item{mkprddt1}{1st Parade Time at Magic Kingdom, HH:MM}
 #'   \item{mkprddt2}{2nd Parade Time at Magic Kingdom, HH:MM}
 #'   \item{mkprddn}{Magic Kingdom Day Time Parade Name, alphanumeric}
-#'   \item{mkprdngt}{Number of Night Time Parades at Magic Kingdom, Boolean}
+#'   \item{mkprdngt}{Number of Night Time Parades at Magic Kingdom, numeric}
 #'   \item{mkprdnt1}{1st Night Parade Time at Magic Kingdom, HH:MM}
 #'   \item{mkprdnt2}{2nd Night Parade Time at Magic Kingdom, HH:MM}
 #'   \item{mkprdnn}{Magic Kingdom Night Parade Name, alphanumeric}
@@ -186,6 +186,12 @@
 #'   \item{akshwnt2}{2nd Animal Kingdom Night Time Show time, HH:MM}
 #'   \item{akshwnn}{Night Time Show Name at Animal Kingdom, alphanumeric}
 #'}
-#' @source "metadata.csv" Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
+#' @section Variable labels:
+#' Each column carries a `label` attribute, which ggplot2 and gt use as
+#' default titles. See [variable_labels] for how to use or remove them.
+#'
+#' `r label_table(parks_metadata_raw)`
+#'
+#' @source `metadata.csv` Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
 #' \url{https://touringplans.com/walt-disney-world/crowd-calendar#DataSets}, Accessed 28 August 2023
 "parks_metadata_raw"

@@ -12,15 +12,15 @@ test_that("label_table() has a row for every column of every dataset", {
   }
 })
 
-test_that("label_table() escapes markdown in labels", {
+test_that("label_table() escapes markdown and Rd syntax in labels", {
   data <- data.frame(x = 1)
-  attr(data$x, "label") <- "Share of *all* guests | 100%"
+  attr(data$x, "label") <- "Share of *all* | {100%} & a\\b"
   expect_identical(
     label_table(data),
     paste(
       "| Column | Label |",
       "|:-------|:------|",
-      "| `x` | Share of \\*all\\* guests \\| 100\\% |",
+      "| `x` | Share of &#42;all&#42; &#124; \\{100%\\} &amp; a\\\\b |",
       sep = "\n"
     )
   )

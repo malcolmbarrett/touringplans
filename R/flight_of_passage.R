@@ -9,6 +9,12 @@
 #'   \item{wait_minutes_actual}{Actual Wait Time (in minutes), numeric}
 #'   \item{wait_minutes_posted}{Standby Posted Wait Time (in minutes),	numeric}
 #'   }
-#' @source "flight_of_passage.csv" Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
+#' @section Variable labels:
+#' Each column carries a `label` attribute, which ggplot2 and gt use as
+#' default titles. See [variable_labels] for how to use or remove them.
+#'
+#' `r label_table(flight_of_passage)`
+#'
+#' @source `flight_of_passage.csv` Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
 #' \url{https://touringplans.com/walt-disney-world/crowd-calendar#DataSets}, Accessed 28 August 2023
 "flight_of_passage"

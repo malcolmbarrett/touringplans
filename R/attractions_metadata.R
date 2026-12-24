@@ -13,6 +13,12 @@
 #'   \item{duration}{Duration of attraction in minutes, numeric}
 #'   \item{average_wait_per_hundred}{The average wait per 100 guests in line, numeric}
 #'   }
-#' @source "entities.csv" Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
+#' @section Variable labels:
+#' Each column carries a `label` attribute, which ggplot2 and gt use as
+#' default titles. See [variable_labels] for how to use or remove them.
+#'
+#' `r label_table(attractions_metadata)`
+#'
+#' @source `entities.csv` Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
 #' \url{https://touringplans.com/walt-disney-world/crowd-calendar#DataSets}, Accessed 28 August 2023
 "attractions_metadata"

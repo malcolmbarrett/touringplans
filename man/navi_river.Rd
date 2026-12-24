@@ -14,7 +14,7 @@ A data frame with 182,121 rows and 4 variables:
 }
 }
 \source{
-"navi_river.csv" Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
+\code{navi_river.csv} Disney World Ride Wait Time Datasets, TouringPlans.com, August 2023,
 \url{https://touringplans.com/walt-disney-world/crowd-calendar#DataSets}, Accessed 28 August 2023
 }
 \usage{
@@ -23,4 +23,16 @@ navi_river
 \description{
 A dataset containing Na'vi River Journey wait times.
 }
+\section{Variable labels}{
+
+Each column carries a \code{label} attribute, which ggplot2 and gt use as
+default titles. See \link{variable_labels} for how to use or remove them.\tabular{ll}{
+   Column \tab Label \cr
+   \code{park_date} \tab Date \cr
+   \code{wait_datetime} \tab Date and time of wait \cr
+   \code{wait_minutes_actual} \tab Actual wait (minutes) \cr
+   \code{wait_minutes_posted} \tab Posted wait (minutes) \cr
+}
+}
+
 \keyword{datasets}
