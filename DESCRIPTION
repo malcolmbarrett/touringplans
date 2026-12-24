@@ -2,20 +2,24 @@ Package: touringplans
 Title: Walt Disney World Park Data
 Version: 0.0.1
 Authors@R: 
-    person(given = "Lucy",
-           family = "D'Agostino McGowan",
-           role = c("aut", "cre"),
-           email = "lucydagostino@gmail.com",
+    person("Lucy", "D'Agostino McGowan", , "lucydagostino@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-7297-9359"))
-Description: The touringplans data team has collected Walt Disney World Park 
-  data from 2015-2021, include wait time data for specific attractions as well 
-  as park-specific metadata. This package provides access to these datasets.
+Description: The touringplans data team has collected Walt Disney World
+    Park data from 2015-2021, include wait time data for specific
+    attractions as well as park-specific metadata. This package provides
+    access to these datasets.
 License: MIT + file LICENSE
+URL: https://lucymcgowan.github.io/touringplans
+Depends: 
+    R (>= 2.10)
+Suggests: 
+    dplyr,
+    ggplot2 (>= 4.0.0),
+    gt,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
 Encoding: UTF-8
 LazyData: true
 LazyDataCompression: bzip2
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.2.3
-Depends: 
-    R (>= 2.10)
-URL: https://lucymcgowan.github.io/touringplans
